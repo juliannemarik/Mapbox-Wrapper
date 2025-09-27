@@ -17,10 +17,21 @@ class Map extends Component {
       container: 'map', // html element id in render
       style: `mapbox://styles/${styleName}`,
       center: [lon, lat], // note lon comes before lat - geoJSON convention
-      zoom: [zoomScale],
+      zoom: zoomScale,
+    });
+
+    // Basic diagnostics to confirm Mapbox is working
+    this.map.on('error', e => {
+      //  bad/empty token (401/403) or style not found (404)
+      console.error('[Mapbox] error event:', e && e.error ? e.error : e);
+    });
+    this.map.on('idle', () => {
+      // fires when the map has no ongoing transitions or pending resources
+      console.info('[Mapbox] map is idle (all resources loaded).');
     });
 
     this.map.on('load', async () => {
+      console.info('[Mapbox] map load event fired.');
       await setInitialStations().then(() => {
         const { chargingStations } = this.props;
 
@@ -53,6 +64,7 @@ class Map extends Component {
           },
         });
         setStyle(this.map.getStyle());
+        console.info('[Mapbox] style set and stations layer added.');
       });
     });
   }

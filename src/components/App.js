@@ -5,8 +5,7 @@ import Sidebar from './Sidebar';
 
 class App extends Component {
   render() {
-    const accessToken =
-      'pk.eyJ1IjoianVsaWFubmVtYXJpayIsImEiOiJjam5sb280eHEwOWU3M3dueHR5ZThxNmw4In0.tdBsmI4y5XD-1FsLeVS_hQ';
+    const accessToken = process.env.REACT_APP_MAPBOX_TOKEN || '';
     const styleName = 'mapbox/light-v9';
     const lon = -87.6298;
     const lat = 41.8781;
